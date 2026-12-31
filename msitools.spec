@@ -6,17 +6,17 @@
 Summary:	MSI manipulation library and tools
 Summary(pl.UTF-8):	Biblioteka i narzędzia do obróbki plików MSI
 Name:		msitools
-Version:	0.106
-Release:	2
+Version:	0.107
+Release:	1
 License:	LGPL v2.1+
 Group:		Applications/File
 Source0:	https://download.gnome.org/sources/msitools/%{version}/%{name}-%{version}.tar.xz
-# Source0-md5:	92655a98f60ac7a5d7c5f6fa06541e54
+# Source0-md5:	13c026d344ffc6cbfcaf89c86f977de7
 URL:		https://wiki.gnome.org/msitools
 BuildRequires:	bison
 BuildRequires:	gcab-devel >= 0.1.10
 BuildRequires:	gettext-tools >= 0.19.8
-BuildRequires:	glib2-devel >= 1:2.23.0
+BuildRequires:	glib2-devel >= 1:2.68
 BuildRequires:	gobject-introspection-devel >= 0.9.4
 BuildRequires:	libgsf-devel
 BuildRequires:	libxml2-devel >= 1:2.7
@@ -28,9 +28,9 @@ BuildRequires:	tar >= 1:1.22
 BuildRequires:	vala >= 2:0.16
 BuildRequires:	vala-gcab >= 0.1.10
 BuildRequires:	xz
-Requires:	gcab >= 0.1.10
-Requires:	glib2 >= 1:2.23.0
-Requires:	libxml2 >= 1:2.7
+Requires:	gcab%{?_isa} >= 0.1.10
+Requires:	glib2%{?_isa} >= 1:2.68
+Requires:	libxml2%{?_isa} >= 1:2.7
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
 %description
@@ -49,8 +49,8 @@ implementacji Windows Installera z WINE.
 Summary:	Header files for MSI library
 Summary(pl.UTF-8):	Pliki nagłówkowe biblioteki MSI
 Group:		Development/Libraries
-Requires:	%{name} = %{version}-%{release}
-Requires:	glib2-devel >= 1:2.23.0
+Requires:	%{name}%{?_isa} = %{version}-%{release}
+Requires:	glib2-devel%{?_isa} >= 1:2.68
 
 %description devel
 Header files for MSI library.
@@ -62,7 +62,7 @@ Pliki nagłówkowe biblioteki MSI.
 Summary:	Static MSI library
 Summary(pl.UTF-8):	Statyczna biblioteka MSI
 Group:		Development/Libraries
-Requires:	%{name}-devel = %{version}-%{release}
+Requires:	%{name}-devel%{?_isa} = %{version}-%{release}
 
 %description static
 Static MSI library.
@@ -135,14 +135,15 @@ rm -rf $RPM_BUILD_ROOT
 %attr(755,root,root) %{_bindir}/msiinfo
 %attr(755,root,root) %{_bindir}/wixl
 %attr(755,root,root) %{_bindir}/wixl-heat
-%attr(755,root,root) %{_libdir}/libmsi-1.0.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libmsi-1.0.so.0
+%{_libdir}/libmsi-1.0.so.*.*.*
+%ghost %{_libdir}/libmsi-1.0.so.0
 %{_libdir}/girepository-1.0/Libmsi-1.0.typelib
 %{_datadir}/wixl-%{version}
+%{_mandir}/man1/wixl.1*
 
 %files devel
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libmsi-1.0.so
+%{_libdir}/libmsi-1.0.so
 %{_includedir}/libmsi-1.0
 %{_datadir}/gir-1.0/Libmsi-1.0.gir
 %{_pkgconfigdir}/libmsi-1.0.pc
